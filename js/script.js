@@ -1,27 +1,22 @@
-
 const secret = document.getElementById("secretText991");
 secret.style.visibility = "visible";
 secret.textContent = "You found me using the DOM!";
 
 
-
 const button = document.getElementById("weirdButtonX");
-const colorPatch = document.querySelector(".colorPatch-z9");
-
+const patch = document.querySelector(".colorPatch-z9");
 let clickCount = 0;
 
 button.addEventListener("click", () => {
   clickCount++;
 
-  colorPatch.style.backgroundColor = "#ff77b5";
+  patch.style.backgroundColor = "#ff7aa2";
 
   button.textContent = clickCount;
 });
 
 
-
 const box = document.getElementById("box7");
-
 let isLarge = false;
 
 box.addEventListener("mouseenter", () => {
@@ -44,51 +39,45 @@ box.addEventListener("dblclick", () => {
 });
 
 
+const decoderInput = document.getElementById("decoderInput");
+const decodedOutput = document.getElementById("decodedOutput");
 
-const input = document.getElementById("decoderInput");
-const output = document.getElementById("decodedOutput");
-
-input.addEventListener("input", () => {
-  const value = input.value;
-
+decoderInput.addEventListener("input", () => {
+  const value = decoderInput.value;
   if (value.includes("x") || value.includes("X")) {
-    output.textContent = "Forbidden letter detected.";
+    decodedOutput.textContent = "Forbidden letter detected.";
   } else {
-    output.textContent = value;
+    decodedOutput.textContent = value;
   }
 });
 
 
-
 const list = document.getElementById("mysteryList");
-const items = Array.from(list.querySelectorAll("li"));
+const items = list.querySelectorAll("li");
 
-items.forEach((li) => {
+items.forEach((li, index) => {
   li.addEventListener("click", () => {
-    items.forEach(i => {
-      i.classList.remove("highlight1", "highlight-l", "highlightI");
-    });
+    
+    li.className = "highlight1";
 
-    li.classList.add("highlight1");
-
+    
     let pattern = ["highlight-l", "highlightI"];
-    let idx = 0;
+    let pIndex = 0;
 
-    items.forEach(i => {
-      if (i !== li) {
-        i.classList.add(pattern[idx % pattern.length]);
-        idx++;
+    items.forEach(other => {
+      if (other !== li) {
+        other.className = pattern[pIndex];
+        pIndex = (pIndex + 1) % pattern.length;
       }
     });
   });
 });
 
 
-
-const title = document.getElementById("glitchTitle");
+const glitchTitle = document.getElementById("glitchTitle");
 
 setTimeout(() => {
-  title.textContent = "DOM Restored!";
-  title.style.color = "#2ecc71";
-  title.style.fontSize = "40px";
+  glitchTitle.textContent = "DOM Restored!";
+  glitchTitle.style.color = "teal";  
+  glitchTitle.style.fontSize = "40px";
 }, 3000);
